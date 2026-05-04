@@ -25,8 +25,6 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, query, where, getDocs, Timestamp, orderBy } from 'firebase/firestore';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const SERVICES = [
   { id: 'wash', name: 'Premium Car Wash', icon: Droplets, description: 'Complete exterior and interior cleaning.' },
@@ -46,8 +44,6 @@ export default function LandingPage() {
   const [loading, setLoading] = useState(false);
   const [statusResults, setStatusResults] = useState<any[]>([]);
   const { toast } = useToast();
-
-  const heroImage = PlaceHolderImages.find(img => img.id === 'detailing');
 
   const handleBooking = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,59 +135,33 @@ export default function LandingPage() {
       </nav>
 
       <main className="max-w-6xl mx-auto p-4 md:p-8 space-y-16 relative z-10">
-        {/* Hero Section */}
-        <section className="flex flex-col lg:flex-row items-center gap-12 pt-10 pb-6">
-          <div className="flex-1 space-y-8 text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-700">
+        {/* Hero Section - Centered without Image */}
+        <section className="flex flex-col items-center text-center gap-12 pt-20 pb-12">
+          <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-white/5 backdrop-blur-sm">
               <Zap size={14} className="text-accent" />
               <span className="text-xs font-bold tracking-widest uppercase">Next-Gen Vehicle Care</span>
             </div>
             
-            <h2 className="text-5xl md:text-8xl font-black tracking-tighter uppercase font-headline leading-[0.9]">
+            <h2 className="text-6xl md:text-9xl font-black tracking-tighter uppercase font-headline leading-[0.9]">
               Elite Vehicle <br />
               <span className="text-primary italic">Performance</span>
             </h2>
             
-            <p className="text-muted-foreground max-w-xl mx-auto lg:mx-0 text-lg md:text-xl font-medium leading-relaxed">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg md:text-2xl font-medium leading-relaxed">
               Experience industrial-grade protection and detailing mastery. We treat your vehicle as a masterpiece.
             </p>
 
-            <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-16 text-lg rounded-2xl shadow-2xl shadow-primary/40 group">
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-10 h-16 text-xl rounded-2xl shadow-2xl shadow-primary/40 group w-full sm:w-auto">
                 BOOK NOW <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <div className="flex items-center gap-4 px-6 border-l border-white/10">
-                <div className="text-left">
-                  <div className="text-2xl font-black font-headline leading-none">15k+</div>
+              <div className="flex items-center gap-4 px-6 sm:border-l border-white/10">
+                <div className="text-center sm:text-left">
+                  <div className="text-3xl font-black font-headline leading-none">15k+</div>
                   <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Vehicles Serviced</div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div className="flex-1 relative animate-in fade-in zoom-in duration-1000">
-            <div className="relative rounded-[3rem] overflow-hidden shadow-2xl shadow-black/50 aspect-[4/3] group">
-              {heroImage && (
-                <Image
-                  src={heroImage.imageUrl}
-                  alt="Premium Detailing"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  priority
-                  data-ai-hint="luxury car detailing"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-              <div className="absolute bottom-8 left-8 right-8 p-6 glass-card rounded-2xl flex justify-between items-end backdrop-blur-xl">
-                <div>
-                  <div className="text-xs font-bold text-accent mb-1 uppercase tracking-widest">Featured Service</div>
-                  <div className="text-xl font-black uppercase">Nano Ceramic Plus</div>
-                </div>
-              </div>
-            </div>
-            {/* Floating Accents */}
-            <div className="absolute -top-6 -right-6 w-24 h-24 neumorphic-flat rounded-3xl flex items-center justify-center animate-bounce duration-[3000ms]">
-              <ShieldCheck className="text-primary" size={40} />
             </div>
           </div>
         </section>
