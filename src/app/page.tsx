@@ -2,7 +2,21 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ShieldCheck, Car, Droplets, Wrench, Search, Phone, ArrowRight, Gauge, Star, Zap } from 'lucide-react';
+import { 
+  ShieldCheck, 
+  Car, 
+  Droplets, 
+  Wrench, 
+  Search, 
+  Phone, 
+  ArrowRight, 
+  Gauge, 
+  Star, 
+  Zap,
+  Bike,
+  Target,
+  Hammer
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -16,9 +30,13 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const SERVICES = [
   { id: 'wash', name: 'Premium Car Wash', icon: Droplets, description: 'Complete exterior and interior cleaning.' },
+  { id: 'bike-wash', name: 'Elite Bike Wash', icon: Bike, description: 'Specialized deep clean for all motorcycles.' },
   { id: 'ppf', name: 'PPF Coating', icon: ShieldCheck, description: 'Self-healing paint protection film.' },
   { id: 'ceramic', name: 'Ceramic Coating', icon: Car, description: 'Ultra-durable hydrophobic layer.' },
-  { id: 'service', name: 'General Service', icon: Wrench, description: 'Routine check-up and oil change.' },
+  { id: 'alignment', name: 'Wheel Alignment', icon: Target, description: 'Precision 3D alignment for better handling.' },
+  { id: 'puncture', name: 'Puncture Repair', icon: Hammer, description: 'Quick and reliable tire repair solutions.' },
+  { id: 'oil', name: 'Oil Changing', icon: Droplets, description: 'Premium grade oil and filter replacement.' },
+  { id: 'service', name: 'General Service', icon: Wrench, description: 'Comprehensive multi-point inspection.' },
 ];
 
 export default function LandingPage() {
@@ -114,7 +132,7 @@ export default function LandingPage() {
           <Badge variant="outline" className="hidden md:flex border-primary/50 text-primary animate-pulse font-bold">
             <Star size={12} className="mr-1 fill-primary" /> ELITE PARTNER
           </Badge>
-          <Button variant="ghost" size="sm" className="font-bold text-xs uppercase tracking-widest text-muted-foreground hover:text-primary">
+          <Button variant="ghost" size="sm" className="font-bold text-xs uppercase tracking-widest text-muted-foreground hover:text-primary" onClick={() => window.location.href='/admin'}>
             Admin Access
           </Button>
         </div>

@@ -18,6 +18,30 @@
       "description": "Full interior and exterior detailing",
       "imageUrl": "https://picsum.photos/seed/detailing/600/400",
       "imageHint": "vehicle maintenance"
+    },
+    {
+      "id": "wheel-alignment",
+      "description": "Precision 3D Wheel Alignment",
+      "imageUrl": "https://picsum.photos/seed/alignment/600/400",
+      "imageHint": "wheel alignment"
+    },
+    {
+      "id": "oil-change",
+      "description": "Premium Engine Oil Change",
+      "imageUrl": "https://picsum.photos/seed/oil/600/400",
+      "imageHint": "engine oil"
+    },
+    {
+      "id": "bike-wash",
+      "description": "Specialized Bike Detailing",
+      "imageUrl": "https://picsum.photos/seed/bike/600/400",
+      "imageHint": "motorcycle wash"
+    },
+    {
+      "id": "puncture",
+      "description": "Tire Puncture Repair Service",
+      "imageUrl": "https://picsum.photos/seed/tire/600/400",
+      "imageHint": "tire repair"
     }
   ]
 }
