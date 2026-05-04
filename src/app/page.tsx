@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -371,7 +370,7 @@ export default function LandingPage() {
                   href="https://wa.me/916361637324" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors"
                 >
                   <Phone size={12} className="text-primary" /> +91 63616 37324
                 </a>
@@ -379,7 +378,7 @@ export default function LandingPage() {
                   href="https://www.google.com/maps/search/?api=1&query=16.724611,74.359111" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors"
                 >
                   <MapPin size={12} className="text-primary" /> Rukadi, Maharashtra, India
                 </a>
