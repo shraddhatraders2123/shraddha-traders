@@ -3,12 +3,12 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "mock-api-key",
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "shraddha-traders-mock",
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyDOk16BPyqJr8CXZS5SoX1yrkQWsMPMV1w",
+  authDomain: "shraddha-traders-33dd8.firebaseapp.com",
+  projectId: "shraddha-traders-33dd8",
+  storageBucket: "shraddha-traders-33dd8.firebasestorage.app",
+  messagingSenderId: "767938614653",
+  appId: "1:767938614653:web:9114a61318b15805f3e814"
 };
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
