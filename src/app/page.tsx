@@ -350,10 +350,6 @@ export default function LandingPage() {
           </div>
           <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">© 2024 Shraddha Traders. All rights reserved.</p>
-            <div className="flex gap-8">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hover:text-white cursor-pointer transition-colors">Privacy</span>
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hover:text-white cursor-pointer transition-colors">Terms</span>
-            </div>
           </div>
         </footer>
       </main>
