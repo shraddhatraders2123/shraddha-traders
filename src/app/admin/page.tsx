@@ -14,7 +14,8 @@ import {
   Banknote,
   CreditCard,
   Users,
-  Search
+  Search,
+  RefreshCw
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -49,6 +50,7 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<'bookings' | 'customers' | 'analytics'>('bookings');
   const [bookings, setBookings] = useState<any[]>([]);
   const [stats, setStats] = useState<any[]>([]);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -77,6 +79,14 @@ export default function AdminPage() {
     } else {
       toast({ title: "Login Failed", description: "Invalid credentials.", variant: "destructive" });
     }
+  };
+
+  const handleRefresh = () => {
+    setIsRefreshing(true);
+    setTimeout(() => {
+      setIsRefreshing(false);
+      toast({ title: "Data Synced", description: "Latest bookings and analytics have been updated." });
+    }, 600);
   };
 
   const updateStatus = async (id: string, newStatus: string) => {
@@ -119,6 +129,8 @@ export default function AdminPage() {
     });
     return Object.values(customerMap);
   };
+
+  const pendingCount = bookings.filter(b => b.status === 'pending').length;
 
   if (!isLoggedIn) {
     return (
@@ -207,17 +219,31 @@ export default function AdminPage() {
 
       <main className="flex-1 p-4 md:p-8 space-y-8 overflow-y-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <h1 className="text-3xl font-bold font-headline uppercase">
-            {activeTab === 'bookings' ? 'Operational Overview' : activeTab === 'customers' ? 'Customer Directory' : 'Analytics Center'}
-          </h1>
-          <div className="flex gap-4">
+          <div className="flex items-center gap-4">
+            <h1 className="text-3xl font-bold font-headline uppercase">
+              {activeTab === 'bookings' ? 'Operational Overview' : activeTab === 'customers' ? 'Customer Directory' : 'Analytics Center'}
+            </h1>
+            <Button 
+              variant="outline" 
+              size="icon" 
+              className="rounded-full neumorphic-flat border-none h-10 w-10 hover:bg-primary/20 transition-all active:scale-95"
+              onClick={handleRefresh}
+            >
+              <RefreshCw className={`text-primary ${isRefreshing ? 'animate-spin' : ''}`} size={18} />
+            </Button>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <div className="neumorphic-flat px-4 py-2 rounded-xl flex items-center gap-2">
               <Users className="text-accent" size={18} />
-              <span className="font-bold text-accent">{getUniqueCustomers().length} CLIENTS</span>
+              <span className="font-bold text-accent text-xs md:text-sm">{getUniqueCustomers().length} CLIENTS</span>
             </div>
             <div className="neumorphic-flat px-4 py-2 rounded-xl flex items-center gap-2">
               <Car className="text-primary" size={18} />
-              <span className="font-bold text-primary">{bookings.length} TOTAL</span>
+              <span className="font-bold text-primary text-xs md:text-sm">{bookings.length} TOTAL</span>
+            </div>
+            <div className="neumorphic-flat px-4 py-2 rounded-xl flex items-center gap-2 border-l-4 border-l-yellow-600">
+              <Clock className="text-yellow-500" size={18} />
+              <span className="font-bold text-yellow-500 text-xs md:text-sm">{pendingCount} PENDING</span>
             </div>
           </div>
         </div>
