@@ -114,52 +114,52 @@ export default function LandingPage() {
       </div>
 
       {/* Header */}
-      <nav className="sticky top-0 z-50 glass-card p-4 mx-4 mt-4 rounded-2xl flex justify-between items-center shadow-2xl transition-all hover:bg-white/10">
-        <div className="flex items-center gap-3">
-          <div className="bg-primary p-2.5 rounded-xl shadow-lg shadow-primary/20">
-            <Gauge className="text-white" size={24} />
+      <nav className="sticky top-0 z-50 glass-card p-3 mx-4 mt-4 rounded-xl flex justify-between items-center shadow-xl transition-all hover:bg-white/10">
+        <div className="flex items-center gap-2">
+          <div className="bg-primary p-2 rounded-lg shadow-lg shadow-primary/20">
+            <Gauge className="text-white" size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold tracking-tighter uppercase font-headline leading-none">Shraddha</h1>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">Traders</span>
+            <h1 className="text-lg font-extrabold tracking-tighter uppercase font-headline leading-none">Shraddha</h1>
+            <span className="text-[9px] font-bold tracking-[0.2em] text-primary uppercase">Traders</span>
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <Badge variant="outline" className="hidden md:flex border-primary/50 text-primary animate-pulse font-bold">
-            <Star size={12} className="mr-1 fill-primary" /> ELITE PARTNER
+          <Badge variant="outline" className="hidden md:flex border-primary/50 text-primary animate-pulse font-bold text-[10px] px-2 py-0">
+            <Star size={10} className="mr-1 fill-primary" /> ELITE PARTNER
           </Badge>
-          <Button variant="ghost" size="sm" className="font-bold text-xs uppercase tracking-widest text-muted-foreground hover:text-primary" onClick={() => window.location.href='/admin'}>
+          <Button variant="ghost" size="sm" className="font-bold text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary h-8" onClick={() => window.location.href='/admin'}>
             Admin Access
           </Button>
         </div>
       </nav>
 
-      <main className="max-w-6xl mx-auto p-4 md:p-8 space-y-16 relative z-10">
-        {/* Hero Section - Centered without Image */}
-        <section className="flex flex-col items-center text-center gap-12 pt-20 pb-12">
-          <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-white/5 backdrop-blur-sm">
-              <Zap size={14} className="text-accent" />
-              <span className="text-xs font-bold tracking-widest uppercase">Next-Gen Vehicle Care</span>
+      <main className="max-w-6xl mx-auto p-4 md:p-8 space-y-12 relative z-10">
+        {/* Hero Section */}
+        <section className="flex flex-col items-center text-center gap-8 pt-12 pb-8">
+          <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-white/5 backdrop-blur-sm">
+              <Zap size={12} className="text-accent" />
+              <span className="text-[10px] font-bold tracking-widest uppercase">Next-Gen Vehicle Care</span>
             </div>
             
-            <h2 className="text-6xl md:text-9xl font-black tracking-tighter uppercase font-headline leading-[0.9]">
+            <h2 className="text-4xl md:text-7xl font-black tracking-tighter uppercase font-headline leading-[0.95]">
               Elite Vehicle <br />
               <span className="text-primary italic">Performance</span>
             </h2>
             
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg md:text-2xl font-medium leading-relaxed">
+            <p className="text-muted-foreground max-w-xl mx-auto text-base md:text-xl font-medium leading-relaxed">
               Experience industrial-grade protection and detailing mastery. We treat your vehicle as a masterpiece.
             </p>
 
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-10 h-16 text-xl rounded-2xl shadow-2xl shadow-primary/40 group w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-5">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-lg rounded-xl shadow-xl shadow-primary/40 group w-full sm:w-auto">
                 BOOK NOW <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
               <div className="flex items-center gap-4 px-6 sm:border-l border-white/10">
                 <div className="text-center sm:text-left">
-                  <div className="text-3xl font-black font-headline leading-none">15k+</div>
-                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Vehicles Serviced</div>
+                  <div className="text-2xl font-black font-headline leading-none">15k+</div>
+                  <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Vehicles Serviced</div>
                 </div>
               </div>
             </div>
@@ -169,65 +169,65 @@ export default function LandingPage() {
         {/* Public Interaction Area */}
         <section className="max-w-5xl mx-auto">
           <Tabs defaultValue="book" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 neumorphic-flat p-1.5 mb-10 h-16 rounded-2xl">
-              <TabsTrigger value="book" className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-xl py-3 font-black text-xs tracking-widest uppercase transition-all duration-300">
+            <TabsList className="grid w-full grid-cols-2 neumorphic-flat p-1 mb-8 h-14 rounded-xl">
+              <TabsTrigger value="book" className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg py-2 font-black text-[11px] tracking-widest uppercase transition-all duration-300">
                 RESERVE A SLOT
               </TabsTrigger>
-              <TabsTrigger value="status" className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-xl py-3 font-black text-xs tracking-widest uppercase transition-all duration-300">
+              <TabsTrigger value="status" className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg py-2 font-black text-[11px] tracking-widest uppercase transition-all duration-300">
                 TRACK PROGRESS
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="book" className="space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-500">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <TabsContent value="book" className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-500">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                 {SERVICES.map((svc) => (
                   <div
                     key={svc.id}
                     onClick={() => setSelectedService(svc.id)}
-                    className={`p-6 rounded-3xl cursor-pointer transition-all duration-500 border-2 flex flex-col justify-between h-full ${
+                    className={`p-5 rounded-2xl cursor-pointer transition-all duration-500 border-2 flex flex-col justify-between h-full ${
                       selectedService === svc.id 
-                      ? 'border-primary bg-primary/10 scale-[1.02] shadow-2xl shadow-primary/20' 
+                      ? 'border-primary bg-primary/10 scale-[1.01] shadow-xl shadow-primary/10' 
                       : 'border-white/5 bg-secondary/30 hover:bg-secondary/50 hover:border-white/10'
                     }`}
                   >
-                    <div className="space-y-4">
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors duration-500 ${selectedService === svc.id ? 'bg-primary text-white' : 'bg-secondary text-primary'}`}>
-                        <svc.icon size={24} />
+                    <div className="space-y-3">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 ${selectedService === svc.id ? 'bg-primary text-white' : 'bg-secondary text-primary'}`}>
+                        <svc.icon size={20} />
                       </div>
                       <div>
-                        <h3 className="font-black text-lg uppercase leading-tight mb-1">{svc.name}</h3>
-                        <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">{svc.description}</p>
+                        <h3 className="font-black text-base uppercase leading-tight mb-1">{svc.name}</h3>
+                        <p className="text-[10px] text-muted-foreground line-clamp-2 leading-relaxed">{svc.description}</p>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <form onSubmit={handleBooking} className="glass-card p-10 rounded-[2.5rem] space-y-8 border-white/10 shadow-2xl">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
-                      <Phone size={12} className="text-primary" /> Mobile Number
+              <form onSubmit={handleBooking} className="glass-card p-8 rounded-3xl space-y-6 border-white/10 shadow-xl">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
+                      <Phone size={10} className="text-primary" /> Mobile Number
                     </label>
                     <Input
                       type="tel"
                       placeholder="e.g. 9988776655"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                      className="bg-secondary/40 border-white/10 h-14 rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent text-lg font-medium px-6"
+                      className="bg-secondary/40 border-white/10 h-12 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent text-base font-medium px-4"
                       required
                     />
                   </div>
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
-                      <Car size={12} className="text-primary" /> Vehicle Model
+                  <div className="space-y-2">
+                    <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
+                      <Car size={10} className="text-primary" /> Vehicle Model
                     </label>
                     <Input
                       type="text"
                       placeholder="e.g. BMW M4 Competition"
                       value={vehicleType}
                       onChange={(e) => setVehicleType(e.target.value)}
-                      className="bg-secondary/40 border-white/10 h-14 rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent text-lg font-medium px-6"
+                      className="bg-secondary/40 border-white/10 h-12 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent text-base font-medium px-4"
                       required
                     />
                   </div>
@@ -235,54 +235,54 @@ export default function LandingPage() {
                 <Button 
                   type="submit" 
                   disabled={loading}
-                  className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black text-xl tracking-widest rounded-2xl shadow-2xl shadow-primary/30 transition-all hover:scale-[1.01] active:scale-[0.99]"
+                  className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black text-lg tracking-widest rounded-xl shadow-xl shadow-primary/30 transition-all hover:scale-[1.005] active:scale-[0.995]"
                 >
                   {loading ? 'PROCESSING...' : 'CONFIRM SERVICE RESERVATION'}
                 </Button>
               </form>
             </TabsContent>
 
-            <TabsContent value="status" className="space-y-10 animate-in fade-in duration-500">
-              <form onSubmit={handleCheckStatus} className="neumorphic-flat p-10 rounded-[2.5rem] space-y-6">
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-1">Check Order Status</label>
-                  <div className="flex flex-col sm:flex-row gap-4">
+            <TabsContent value="status" className="space-y-8 animate-in fade-in duration-500">
+              <form onSubmit={handleCheckStatus} className="neumorphic-flat p-8 rounded-3xl space-y-4">
+                <div className="space-y-2">
+                  <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] px-1">Check Order Status</label>
+                  <div className="flex flex-col sm:flex-row gap-3">
                     <Input
                       type="tel"
                       placeholder="Registered mobile number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                      className="bg-secondary/50 border-none h-14 rounded-2xl text-lg px-6"
+                      className="bg-secondary/50 border-none h-12 rounded-xl text-base px-4"
                     />
-                    <Button type="submit" disabled={loading} className="h-14 px-8 bg-accent text-accent-foreground font-black tracking-widest rounded-2xl shadow-xl shadow-accent/20">
-                      <Search size={20} />
+                    <Button type="submit" disabled={loading} className="h-12 px-6 bg-accent text-accent-foreground font-black tracking-widest rounded-xl shadow-lg shadow-accent/10">
+                      <Search size={18} />
                     </Button>
                   </div>
                 </div>
               </form>
 
               {statusResults.length > 0 && (
-                <div className="grid gap-6">
+                <div className="grid gap-4">
                   {statusResults.map((booking) => (
-                    <Card key={booking.id} className="neumorphic-flat border-none group transition-all hover:translate-y-[-4px]">
-                      <CardContent className="p-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                        <div className="flex items-center gap-6">
-                          <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-                            <Car size={32} />
+                    <Card key={booking.id} className="neumorphic-flat border-none group transition-all hover:translate-y-[-2px]">
+                      <CardContent className="p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                            <Car size={24} />
                           </div>
-                          <div className="space-y-1">
-                            <h4 className="font-black text-xl uppercase tracking-tight">{booking.serviceName}</h4>
-                            <p className="text-sm font-bold text-muted-foreground">{booking.vehicleType}</p>
-                            <div className="flex items-center gap-2 pt-2">
-                              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">ID: {booking.id.slice(0, 8)}</span>
+                          <div className="space-y-0.5">
+                            <h4 className="font-black text-lg uppercase tracking-tight">{booking.serviceName}</h4>
+                            <p className="text-xs font-bold text-muted-foreground">{booking.vehicleType}</p>
+                            <div className="flex items-center gap-2 pt-1">
+                              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">ID: {booking.id.slice(0, 8)}</span>
                               <span className="text-white/10">|</span>
-                              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
                                 {booking.createdAt?.toDate().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                               </span>
                             </div>
                           </div>
                         </div>
-                        <Badge className={`px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-lg ${
+                        <Badge className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-md ${
                           booking.status === 'completed' ? 'bg-green-500 text-white shadow-green-500/20' :
                           booking.status === 'in-progress' ? 'bg-primary text-white shadow-primary/20' :
                           'bg-yellow-600 text-white shadow-yellow-600/20'
@@ -299,40 +299,40 @@ export default function LandingPage() {
         </section>
 
         {/* Footer info */}
-        <footer className="pt-20 pb-10 border-t border-white/5">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-            <div className="md:col-span-2 space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="bg-primary p-2 rounded-lg">
-                  <Gauge className="text-white" size={20} />
+        <footer className="pt-12 pb-8 border-t border-white/5">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="md:col-span-2 space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="bg-primary p-1.5 rounded-md">
+                  <Gauge className="text-white" size={16} />
                 </div>
-                <h1 className="text-xl font-black uppercase tracking-tighter">Shraddha Traders</h1>
+                <h1 className="text-lg font-black uppercase tracking-tighter">Shraddha Traders</h1>
               </div>
-              <p className="text-muted-foreground max-w-sm font-medium">
+              <p className="text-muted-foreground max-w-sm font-medium text-xs">
                 The region's most trusted name in premium vehicle detailing and maintenance. Industrial strength, master precision.
               </p>
             </div>
-            <div className="space-y-6">
-              <h4 className="font-black text-primary uppercase text-[10px] tracking-[0.3em]">Quick Contact</h4>
-              <div className="space-y-3 font-bold text-sm">
-                <p className="flex items-center gap-3 text-muted-foreground hover:text-white transition-colors">
-                  <Phone size={14} className="text-primary" /> +91 9988776655
+            <div className="space-y-4">
+              <h4 className="font-black text-primary uppercase text-[9px] tracking-[0.3em]">Quick Contact</h4>
+              <div className="space-y-2 font-bold text-xs">
+                <p className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors">
+                  <Phone size={12} className="text-primary" /> +91 9988776655
                 </p>
-                <p className="flex items-center gap-3 text-muted-foreground">
+                <p className="flex items-center gap-2 text-muted-foreground">
                   Industrial Area Phase II, MH
                 </p>
               </div>
             </div>
-            <div className="space-y-6">
-              <h4 className="font-black text-primary uppercase text-[10px] tracking-[0.3em]">Operational Hours</h4>
-              <div className="space-y-3 font-bold text-sm">
+            <div className="space-y-4">
+              <h4 className="font-black text-primary uppercase text-[9px] tracking-[0.3em]">Operational Hours</h4>
+              <div className="space-y-2 font-bold text-xs">
                 <p className="text-muted-foreground">Mon - Sat: 9 AM - 8 PM</p>
-                <p className="text-accent italic">Sunday: Strictly Appointment Only</p>
+                <p className="text-accent italic">Sunday: Appointment Only</p>
               </div>
             </div>
           </div>
-          <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">© 2024 Shraddha Traders. All rights reserved.</p>
+          <div className="mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">© 2024 Shraddha Traders. All rights reserved.</p>
           </div>
         </footer>
       </main>
