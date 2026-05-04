@@ -94,20 +94,29 @@ export default function LandingPage() {
 
     setLoading(true);
     try {
+      // Removed orderBy from the Firestore query to bypass the requirement for a composite index.
+      // Firestore requires a manual composite index when combining 'where' and 'orderBy' on different fields.
       const q = query(
         collection(db, 'bookings'),
-        where('customerPhone', '==', phone),
-        orderBy('createdAt', 'desc')
+        where('customerPhone', '==', phone)
       );
       const querySnapshot = await getDocs(q);
       const results = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      setStatusResults(results);
+      
+      // Perform sorting client-side instead.
+      const sortedResults = [...results].sort((a: any, b: any) => {
+        const timeA = a.createdAt?.seconds || 0;
+        const timeB = b.createdAt?.seconds || 0;
+        return timeB - timeA;
+      });
+
+      setStatusResults(sortedResults);
       if (results.length === 0) {
         toast({ title: "No Bookings", description: "No active service bookings found for this number." });
       }
     } catch (error) {
       console.error(error);
-      toast({ title: "Error", description: "Failed to fetch status.", variant: "destructive" });
+      toast({ title: "Error", description: "Failed to fetch status. Please try again.", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -158,14 +167,16 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center items-center gap-5">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-lg rounded-xl shadow-xl shadow-primary/40 group w-full sm:w-auto">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-lg rounded-xl shadow-xl shadow-primary/40 group w-full sm:w-auto" onClick={() => {
+                document.getElementById('service-tabs')?.scrollIntoView({ behavior: 'smooth' });
+              }}>
                 BOOK NOW <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>
           </div>
         </section>
 
-        <section className="max-w-5xl mx-auto">
+        <section id="service-tabs" className="max-w-5xl mx-auto scroll-mt-24">
           <Tabs defaultValue="book" className="w-full">
             <TabsList className="grid w-full grid-cols-2 neumorphic-flat p-1 mb-8 h-14 rounded-xl">
               <TabsTrigger value="book" className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg py-2 font-black text-[11px] tracking-widest uppercase transition-all duration-300">
@@ -316,12 +327,12 @@ export default function LandingPage() {
                           </div>
                           <div className="space-y-0.5">
                             <h4 className="font-black text-lg uppercase tracking-tight">{booking.serviceName}</h4>
-                            <p className="text-xs font-bold text-muted-foreground">{booking.vehicleType} <span className="text-white/20 px-2">|</span> {booking.paymentMethod.toUpperCase()}</p>
+                            <p className="text-xs font-bold text-muted-foreground">{booking.vehicleType} <span className="text-white/20 px-2">|</span> {booking.paymentMethod?.toUpperCase()}</p>
                             <div className="flex items-center gap-2 pt-1">
                               <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">ID: {booking.id.slice(0, 8)}</span>
                               <span className="text-white/10">|</span>
                               <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
-                                {booking.createdAt?.toDate().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                                {booking.createdAt?.toDate?.().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) || 'Recent'}
                               </span>
                             </div>
                           </div>
