@@ -15,10 +15,10 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const SERVICES = [
-  { id: 'wash', name: 'Premium Car Wash', icon: Droplets, price: '₹499', description: 'Complete exterior and interior cleaning.' },
-  { id: 'ppf', name: 'PPF Coating', icon: ShieldCheck, price: '₹15,000+', description: 'Self-healing paint protection film.' },
-  { id: 'ceramic', name: 'Ceramic Coating', icon: Car, price: '₹8,000+', description: 'Ultra-durable hydrophobic layer.' },
-  { id: 'service', name: 'General Service', icon: Wrench, price: '₹2,499', description: 'Routine check-up and oil change.' },
+  { id: 'wash', name: 'Premium Car Wash', icon: Droplets, description: 'Complete exterior and interior cleaning.' },
+  { id: 'ppf', name: 'PPF Coating', icon: ShieldCheck, description: 'Self-healing paint protection film.' },
+  { id: 'ceramic', name: 'Ceramic Coating', icon: Car, description: 'Ultra-durable hydrophobic layer.' },
+  { id: 'service', name: 'General Service', icon: Wrench, description: 'Routine check-up and oil change.' },
 ];
 
 export default function LandingPage() {
@@ -169,7 +169,6 @@ export default function LandingPage() {
                   <div className="text-xs font-bold text-accent mb-1 uppercase tracking-widest">Featured Service</div>
                   <div className="text-xl font-black uppercase">Nano Ceramic Plus</div>
                 </div>
-                <Badge className="bg-primary text-white font-bold px-3 py-1">₹12k</Badge>
               </div>
             </div>
             {/* Floating Accents */}
@@ -211,10 +210,6 @@ export default function LandingPage() {
                         <h3 className="font-black text-lg uppercase leading-tight mb-1">{svc.name}</h3>
                         <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">{svc.description}</p>
                       </div>
-                    </div>
-                    <div className="mt-6 flex justify-between items-center border-t border-white/5 pt-4">
-                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Starting at</span>
-                      <span className="text-accent font-black font-code text-lg">{svc.price}</span>
                     </div>
                   </div>
                 ))}
