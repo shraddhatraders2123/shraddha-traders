@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -70,7 +69,7 @@ export default function AdminPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email === 'admin@shraddha.com' && password === 'admin123') {
+    if (email === 'shraddhatraders2123@gmail.com' && password === 'shraddha2123') {
       setIsLoggedIn(true);
       toast({ title: "Welcome Back", description: "You are logged in as Administrator." });
     } else {
@@ -117,7 +116,7 @@ export default function AdminPage() {
                   value={email} 
                   onChange={(e) => setEmail(e.target.value)} 
                   className="bg-secondary/50 border-none h-12"
-                  placeholder="admin@shraddha.com"
+                  placeholder="shraddhatraders2123@gmail.com"
                   required
                 />
               </div>
