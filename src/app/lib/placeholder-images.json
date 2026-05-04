@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "car-wash",
+      "description": "Professional car wash service",
+      "imageUrl": "https://picsum.photos/seed/carwash/600/400",
+      "imageHint": "car wash"
+    },
+    {
+      "id": "ppf-coating",
+      "description": "Paint Protection Film application",
+      "imageUrl": "https://picsum.photos/seed/ppf/600/400",
+      "imageHint": "car detailing"
+    },
+    {
+      "id": "detailing",
+      "description": "Full interior and exterior detailing",
+      "imageUrl": "https://picsum.photos/seed/detailing/600/400",
+      "imageHint": "vehicle maintenance"
+    }
+  ]
+}
