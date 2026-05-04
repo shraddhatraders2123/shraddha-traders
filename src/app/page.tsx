@@ -17,7 +17,8 @@ import {
   Target,
   Hammer,
   CreditCard,
-  Banknote
+  Banknote,
+  MapPin
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -26,7 +27,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
-import { collection, addDoc, query, where, getDocs, Timestamp, orderBy } from 'firebase/firestore';
+import { collection, addDoc, query, where, getDocs, Timestamp } from 'firebase/firestore';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
@@ -94,8 +95,6 @@ export default function LandingPage() {
 
     setLoading(true);
     try {
-      // Removed orderBy from the Firestore query to bypass the requirement for a composite index.
-      // Firestore requires a manual composite index when combining 'where' and 'orderBy' on different fields.
       const q = query(
         collection(db, 'bookings'),
         where('customerPhone', '==', phone)
@@ -103,7 +102,6 @@ export default function LandingPage() {
       const querySnapshot = await getDocs(q);
       const results = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       
-      // Perform sorting client-side instead.
       const sortedResults = [...results].sort((a: any, b: any) => {
         const timeA = a.createdAt?.seconds || 0;
         const timeB = b.createdAt?.seconds || 0;
@@ -362,19 +360,29 @@ export default function LandingPage() {
                 </div>
                 <h1 className="text-lg font-black uppercase tracking-tighter">Shraddha Traders</h1>
               </div>
-              <p className="text-muted-foreground max-w-sm font-medium text-xs">
+              <p className="text-muted-foreground max-sm font-medium text-xs">
                 The region's most trusted name in premium vehicle detailing and maintenance. Industrial strength, master precision.
               </p>
             </div>
             <div className="space-y-4">
               <h4 className="font-black text-primary uppercase text-[9px] tracking-[0.3em]">Quick Contact</h4>
               <div className="space-y-2 font-bold text-xs">
-                <p className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors">
-                  <Phone size={12} className="text-primary" /> +91 9988776655
-                </p>
-                <p className="flex items-center gap-2 text-muted-foreground">
-                  Industrial Area Phase II, MH
-                </p>
+                <a 
+                  href="https://wa.me/916361637324" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors cursor-pointer"
+                >
+                  <Phone size={12} className="text-primary" /> +91 63616 37324
+                </a>
+                <a 
+                  href="https://www.google.com/maps/search/?api=1&query=16.724611,74.359111" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors cursor-pointer"
+                >
+                  <MapPin size={12} className="text-primary" /> Rukadi, Maharashtra, India
+                </a>
               </div>
             </div>
             <div className="space-y-4">
