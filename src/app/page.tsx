@@ -15,7 +15,9 @@ import {
   Zap,
   Bike,
   Target,
-  Hammer
+  Hammer,
+  CreditCard,
+  Banknote
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -25,6 +27,8 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, query, where, getDocs, Timestamp, orderBy } from 'firebase/firestore';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const SERVICES = [
   { id: 'wash', name: 'Premium Car Wash', icon: Droplets, description: 'Complete exterior and interior cleaning.' },
@@ -41,6 +45,8 @@ export default function LandingPage() {
   const [phone, setPhone] = useState('');
   const [selectedService, setSelectedService] = useState<string | null>(null);
   const [vehicleType, setVehicleType] = useState('');
+  const [vehicleCategory, setVehicleCategory] = useState('car');
+  const [paymentMethod, setPaymentMethod] = useState('cash');
   const [loading, setLoading] = useState(false);
   const [statusResults, setStatusResults] = useState<any[]>([]);
   const { toast } = useToast();
@@ -62,6 +68,8 @@ export default function LandingPage() {
         customerPhone: phone,
         serviceName: SERVICES.find(s => s.id === selectedService)?.name,
         vehicleType,
+        vehicleCategory,
+        paymentMethod,
         status: 'pending',
         createdAt: Timestamp.now(),
       });
@@ -107,13 +115,11 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-white overflow-x-hidden">
-      {/* Background Decorative Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none opacity-20">
         <div className="absolute -top-[10%] -right-[5%] w-[40%] h-[40%] bg-primary rounded-full blur-[120px]" />
         <div className="absolute top-[40%] -left-[10%] w-[30%] h-[30%] bg-accent rounded-full blur-[100px]" />
       </div>
 
-      {/* Header */}
       <nav className="sticky top-0 z-50 glass-card p-3 mx-4 mt-4 rounded-xl flex justify-between items-center shadow-xl transition-all hover:bg-white/10">
         <div className="flex items-center gap-2">
           <div className="bg-primary p-2 rounded-lg shadow-lg shadow-primary/20">
@@ -135,7 +141,6 @@ export default function LandingPage() {
       </nav>
 
       <main className="max-w-6xl mx-auto p-4 md:p-8 space-y-12 relative z-10">
-        {/* Hero Section */}
         <section className="flex flex-col items-center text-center gap-8 pt-12 pb-8">
           <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-white/5 backdrop-blur-sm">
@@ -156,17 +161,10 @@ export default function LandingPage() {
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-lg rounded-xl shadow-xl shadow-primary/40 group w-full sm:w-auto">
                 BOOK NOW <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <div className="flex items-center gap-4 px-6 sm:border-l border-white/10">
-                <div className="text-center sm:text-left">
-                  <div className="text-2xl font-black font-headline leading-none">15k+</div>
-                  <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Vehicles Serviced</div>
-                </div>
-              </div>
             </div>
           </div>
         </section>
 
-        {/* Public Interaction Area */}
         <section className="max-w-5xl mx-auto">
           <Tabs defaultValue="book" className="w-full">
             <TabsList className="grid w-full grid-cols-2 neumorphic-flat p-1 mb-8 h-14 rounded-xl">
@@ -203,35 +201,81 @@ export default function LandingPage() {
                 ))}
               </div>
 
-              <form onSubmit={handleBooking} className="glass-card p-8 rounded-3xl space-y-6 border-white/10 shadow-xl">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
-                      <Phone size={10} className="text-primary" /> Mobile Number
-                    </label>
-                    <Input
-                      type="tel"
-                      placeholder="e.g. 9988776655"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                      className="bg-secondary/40 border-white/10 h-12 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent text-base font-medium px-4"
-                      required
-                    />
+              <form onSubmit={handleBooking} className="glass-card p-8 rounded-3xl space-y-8 border-white/10 shadow-xl">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
+                        <Phone size={10} className="text-primary" /> Mobile Number
+                      </label>
+                      <Input
+                        type="tel"
+                        placeholder="e.g. 9988776655"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                        className="bg-secondary/40 border-white/10 h-12 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent text-base font-medium px-4"
+                        required
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
+                        <Car size={10} className="text-primary" /> Vehicle Model
+                      </label>
+                      <Input
+                        type="text"
+                        placeholder="e.g. BMW M4 / RE Interceptor"
+                        value={vehicleType}
+                        onChange={(e) => setVehicleType(e.target.value)}
+                        className="bg-secondary/40 border-white/10 h-12 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent text-base font-medium px-4"
+                        required
+                      />
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
-                      <Car size={10} className="text-primary" /> Vehicle Model
-                    </label>
-                    <Input
-                      type="text"
-                      placeholder="e.g. BMW M4 Competition"
-                      value={vehicleType}
-                      onChange={(e) => setVehicleType(e.target.value)}
-                      className="bg-secondary/40 border-white/10 h-12 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent text-base font-medium px-4"
-                      required
-                    />
+
+                  <div className="space-y-6">
+                    <div className="space-y-3">
+                      <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
+                        <Gauge size={10} className="text-primary" /> Vehicle Category
+                      </label>
+                      <RadioGroup defaultValue="car" className="flex gap-4" onValueChange={setVehicleCategory}>
+                        <div className="flex items-center space-x-2 bg-secondary/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-all">
+                          <RadioGroupItem value="car" id="cat-car" />
+                          <Label htmlFor="cat-car" className="flex items-center gap-2 cursor-pointer font-bold uppercase text-xs">
+                            <Car size={14} /> Car
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2 bg-secondary/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-all">
+                          <RadioGroupItem value="bike" id="cat-bike" />
+                          <Label htmlFor="cat-bike" className="flex items-center gap-2 cursor-pointer font-bold uppercase text-xs">
+                            <Bike size={14} /> Bike
+                          </Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    <div className="space-y-3">
+                      <label className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2 px-1">
+                        <CreditCard size={10} className="text-primary" /> Payment Method
+                      </label>
+                      <RadioGroup defaultValue="cash" className="flex gap-4" onValueChange={setPaymentMethod}>
+                        <div className="flex items-center space-x-2 bg-secondary/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-all">
+                          <RadioGroupItem value="cash" id="pay-cash" />
+                          <Label htmlFor="pay-cash" className="flex items-center gap-2 cursor-pointer font-bold uppercase text-xs">
+                            <Banknote size={14} /> Cash
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2 bg-secondary/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-all">
+                          <RadioGroupItem value="online" id="pay-online" />
+                          <Label htmlFor="pay-online" className="flex items-center gap-2 cursor-pointer font-bold uppercase text-xs">
+                            <CreditCard size={14} /> Online
+                          </Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
                   </div>
                 </div>
+
                 <Button 
                   type="submit" 
                   disabled={loading}
@@ -268,11 +312,11 @@ export default function LandingPage() {
                       <CardContent className="p-6 flex flex-col md:flex-row justify-between items-center gap-4">
                         <div className="flex items-center gap-4">
                           <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                            <Car size={24} />
+                            {booking.vehicleCategory === 'bike' ? <Bike size={24} /> : <Car size={24} />}
                           </div>
                           <div className="space-y-0.5">
                             <h4 className="font-black text-lg uppercase tracking-tight">{booking.serviceName}</h4>
-                            <p className="text-xs font-bold text-muted-foreground">{booking.vehicleType}</p>
+                            <p className="text-xs font-bold text-muted-foreground">{booking.vehicleType} <span className="text-white/20 px-2">|</span> {booking.paymentMethod.toUpperCase()}</p>
                             <div className="flex items-center gap-2 pt-1">
                               <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">ID: {booking.id.slice(0, 8)}</span>
                               <span className="text-white/10">|</span>
@@ -298,7 +342,6 @@ export default function LandingPage() {
           </Tabs>
         </section>
 
-        {/* Footer info */}
         <footer className="pt-12 pb-8 border-t border-white/5">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="md:col-span-2 space-y-4">

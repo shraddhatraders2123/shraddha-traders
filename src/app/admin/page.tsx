@@ -10,9 +10,11 @@ import {
   TrendingUp, 
   Trash2, 
   Edit3, 
-  CheckCircle2,
   Clock,
-  Car
+  Car,
+  Bike,
+  Banknote,
+  CreditCard
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -55,7 +57,6 @@ export default function AdminPage() {
         const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         setBookings(docs);
 
-        // Calculate stats for Trending Services
         const serviceCounts: Record<string, number> = {};
         docs.forEach((b: any) => {
           serviceCounts[b.serviceName] = (serviceCounts[b.serviceName] || 0) + 1;
@@ -69,7 +70,6 @@ export default function AdminPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simplified login for demo
     if (email === 'admin@shraddha.com' && password === 'admin123') {
       setIsLoggedIn(true);
       toast({ title: "Welcome Back", description: "You are logged in as Administrator." });
@@ -144,7 +144,6 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col md:flex-row">
-      {/* Admin Sidebar */}
       <aside className="w-full md:w-64 glass-card border-none md:h-screen p-6 space-y-8 sticky top-0">
         <div className="flex items-center gap-2 mb-8">
           <div className="bg-primary p-2 rounded-lg">
@@ -172,7 +171,6 @@ export default function AdminPage() {
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 p-4 md:p-8 space-y-8 overflow-y-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <h1 className="text-3xl font-bold font-headline uppercase">Operational Overview</h1>
@@ -188,7 +186,6 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* Analytics Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <Card className="lg:col-span-2 neumorphic-flat border-none">
             <CardHeader>
@@ -201,7 +198,7 @@ export default function AdminPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stats}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                    <XAxis dataKey="name" stroke="#ffffff50" fontSize={12} tickLine={false} axisLine={false} />
+                    <XAxis dataKey="name" stroke="#ffffff50" fontSize={10} tickLine={false} axisLine={false} />
                     <YAxis stroke="#ffffff50" fontSize={12} tickLine={false} axisLine={false} />
                     <Tooltip 
                       contentStyle={{ backgroundColor: '#221D1A', border: 'none', borderRadius: '12px', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}
@@ -228,7 +225,6 @@ export default function AdminPage() {
           </Card>
         </div>
 
-        {/* Booking Table */}
         <Card className="neumorphic-flat border-none">
           <CardHeader>
             <CardTitle className="text-lg font-bold uppercase tracking-wider">Recent Bookings</CardTitle>
@@ -240,7 +236,9 @@ export default function AdminPage() {
                   <TableRow>
                     <TableHead className="text-muted-foreground">Customer</TableHead>
                     <TableHead className="text-muted-foreground">Vehicle</TableHead>
+                    <TableHead className="text-muted-foreground">Category</TableHead>
                     <TableHead className="text-muted-foreground">Service</TableHead>
+                    <TableHead className="text-muted-foreground">Payment</TableHead>
                     <TableHead className="text-muted-foreground">Status</TableHead>
                     <TableHead className="text-muted-foreground text-right">Actions</TableHead>
                   </TableRow>
@@ -248,12 +246,24 @@ export default function AdminPage() {
                 <TableBody>
                   {bookings.map((booking) => (
                     <TableRow key={booking.id} className="hover:bg-white/5 transition-colors">
-                      <TableCell className="font-medium">{booking.customerPhone}</TableCell>
-                      <TableCell>{booking.vehicleType}</TableCell>
+                      <TableCell className="font-medium text-xs">{booking.customerPhone}</TableCell>
+                      <TableCell className="text-xs font-bold">{booking.vehicleType}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="border-primary/30 text-primary">
+                        <Badge variant="outline" className="text-[10px] uppercase gap-1">
+                          {booking.vehicleCategory === 'bike' ? <Bike size={10} /> : <Car size={10} />}
+                          {booking.vehicleCategory}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="border-primary/30 text-primary text-[10px] whitespace-nowrap">
                           {booking.serviceName}
                         </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-1 text-[10px] uppercase font-bold text-muted-foreground">
+                          {booking.paymentMethod === 'online' ? <CreditCard size={12} className="text-accent" /> : <Banknote size={12} className="text-green-500" />}
+                          {booking.paymentMethod}
+                        </div>
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1">
@@ -261,7 +271,7 @@ export default function AdminPage() {
                             <button
                               key={st}
                               onClick={() => updateStatus(booking.id, st)}
-                              className={`text-[10px] uppercase font-bold px-2 py-1 rounded ${
+                              className={`text-[10px] uppercase font-bold px-2 py-1 rounded transition-all ${
                                 booking.status === st 
                                 ? 'bg-primary text-white shadow-lg' 
                                 : 'bg-secondary text-muted-foreground hover:bg-secondary/80'
@@ -274,9 +284,6 @@ export default function AdminPage() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-accent">
-                            <Edit3 size={16} />
-                          </Button>
                           <Button 
                             variant="ghost" 
                             size="icon" 
@@ -291,7 +298,7 @@ export default function AdminPage() {
                   ))}
                   {bookings.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={5} className="text-center py-10 text-muted-foreground italic">
+                      <TableCell colSpan={7} className="text-center py-10 text-muted-foreground italic">
                         No bookings yet.
                       </TableCell>
                     </TableRow>

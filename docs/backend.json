@@ -1,0 +1,54 @@
+
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A service booking for a vehicle",
+      "type": "object",
+      "properties": {
+        "customerPhone": {
+          "type": "string",
+          "description": "10-digit customer mobile number"
+        },
+        "serviceName": {
+          "type": "string",
+          "description": "Name of the requested service"
+        },
+        "vehicleType": {
+          "type": "string",
+          "description": "Specific model name of the vehicle"
+        },
+        "vehicleCategory": {
+          "type": "string",
+          "enum": ["bike", "car"],
+          "description": "General category of the vehicle"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "online"],
+          "description": "Preferred payment method"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in-progress", "completed"],
+          "description": "Current status of the booking"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the booking was created"
+        }
+      },
+      "required": ["customerPhone", "serviceName", "vehicleType", "vehicleCategory", "paymentMethod", "status", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": "#/entities/Booking",
+      "description": "Collection of vehicle service bookings"
+    }
+  }
+}
